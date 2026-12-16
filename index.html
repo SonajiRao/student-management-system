@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Management System - Frontend-only academic web application built with HTML5, CSS3, and Vanilla JavaScript.">
+  <title>Student Management System | Academic Portal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <img src="assets/icons/favicon.svg" alt="SMS Logo" class="brand-logo" width="38" height="38">
+          <div class="brand-text">
+            <span class="brand-title">EduTrack SMS</span>
+            <span class="brand-subtitle">Student Portal</span>
+          </div>
+        </a>
+        <button id="sidebarCloseBtn" class="icon-btn sidebar-close-btn" type="button" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <p class="nav-group-label">Main Menu</p>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-link active" data-view="dashboard">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-view="students">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Students</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-view="add-student">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <line x1="20" y1="8" x2="20" y2="14"></line>
+                <line x1="23" y1="11" x2="17" y2="11"></line>
+              </svg>
+              <span>Add Student</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-view="departments">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"></path>
+                <path d="M5 21V7l8-4v18"></path>
+                <path d="M19 21V11l-6-4"></path>
+              </svg>
+              <span>Departments</span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="nav-group-label">Information</p>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-link" data-view="about">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>About Project</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Frontend Demo Mode</strong>
+            <small>Day 1: Layout &amp; Navigation</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="icon-btn menu-toggle-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="topbar-heading">
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <p id="pageSubtitle" class="page-subtitle">Overview of student records and academic statistics</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="topbarAddBtn" type="button" class="btn btn-primary btn-sm">
+            <span>+ Add Student</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content">
+        <section id="view-dashboard" class="view-section active">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Welcome to EduTrack Student Management System</h2>
+                <p class="card-subtitle">Day 1 Milestone: Base HTML5 structure, navy blue theme, and responsive navigation shell</p>
+              </div>
+            </div>
+            <p class="card-subtitle">Next milestones will wire LocalStorage data, live dashboard statistics, student CRUD operations, search/filtering, and department management.</p>
+          </div>
+        </section>
+
+        <section id="view-students" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Student Management</h2>
+                <p class="card-subtitle">Student directory table, search, and multi-criteria filtering (Day 4 milestone)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-add-student" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Student Registration</h2>
+                <p class="card-subtitle">Student registration form and client-side validation (Day 5 milestone)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-departments" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Department Management</h2>
+                <p class="card-subtitle">Academic department cards and live enrollment counts (Day 6 milestone)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-about" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">About Student Management System</h2>
+                <p class="card-subtitle">First Semester Engineering Frontend-Only Web Application</p>
+              </div>
+            </div>
+            <p class="card-subtitle">Built with semantic HTML5, modern CSS3 (Flexbox &amp; Grid), and Vanilla JavaScript.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>Student Management System &bull; First Semester Engineering Portfolio Project (Frontend-Only Demo)</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
